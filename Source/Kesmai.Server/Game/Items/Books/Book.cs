@@ -225,6 +225,11 @@ public class BookGump : Gump
 		}
 
 		Style = "Client-Book-Frame-Default";
+
+		/* The book opens at the size of its art, half the size it was drawn at before, so it fits beside the game
+		 * window instead of covering it. */
+		Width = 700;
+		Height = 520;
 		
 		Overlay = true;
 		CanDrag = true;
@@ -265,9 +270,8 @@ public class BookGump : Gump
 		if (rightPage is not null)
 			rightPanel.Children.Add(rightPage);
 
-		/* Book text is dark on the page, as a scroll's is, and paragraphs are nearly twice a scroll's size because the
-		 * book is drawn at twice the size of its art. 20 still fits the longest page, the introduction's 147 words.
-		 * Other text, such as a title on a page laid out by hand, keeps its size. */
+		/* Book text is dark on the page, as a scroll's is, and the size of a scroll's: the book is drawn at the size
+		 * of its art. */
 		foreach (var shown in new[] { leftPage, rightPage })
 		{
 			if (shown is null)
@@ -275,15 +279,14 @@ public class BookGump : Gump
 
 			foreach (var control in shown.Children)
 			{
-				/* Pictures in a row are drawn at twice their size too, or smaller when the row would be wider than a
-				 * page. */
+				/* Pictures in a row are drawn at their size, or smaller when the row would be wider than a page. */
 				if (control is StackPanel row)
 				{
 					var pictures = row.Children.Where(picture => picture is ItemSprite or BodySprite or TerrainImage).ToList();
 
 					if (pictures.Count > 0 && _scaledRows.TryAdd(row, String.Empty))
 					{
-						var scale = Math.Min(2.0, 500.0 / pictures.Sum(picture => picture.Width));
+						var scale = Math.Min(1.0, 250.0 / pictures.Sum(picture => picture.Width));
 
 						foreach (var picture in pictures)
 						{
@@ -301,14 +304,11 @@ public class BookGump : Gump
 				text.Stroke = default;
 				text.Foreground = Color.Black;
 				text.FontStyle = MSDFStyle.Regular;
-
-				if (text.WrapText)
-					text.FontSize = 20;
 			}
 		}
 
-		/* The buttons sit over the pages, at the bottom corners of the book and in its top right corner. The book
-		 * is drawn at twice the size of its art, so they are too. */
+		/* The buttons sit over the pages, at the bottom corners of the book and in its top right corner, at the size
+		 * of their art, as the book is. */
 		if (_currentPage > 0)
 		{
 			Children.Add(new Button
@@ -316,8 +316,8 @@ public class BookGump : Gump
 				Name = "previous",
 				Style = "Cleric-Button-PageLeft",
 
-				X = 100, Y = 930,
-				Width = 54, Height = 72,
+				X = 50, Y = 465,
+				Width = 27, Height = 36,
 
 				Click = _ => Turn(_currentPage - 2),
 			});
@@ -330,8 +330,8 @@ public class BookGump : Gump
 				Name = "next",
 				Style = "Cleric-Button-PageRight",
 
-				X = 1250, Y = 930,
-				Width = 54, Height = 72,
+				X = 625, Y = 465,
+				Width = 27, Height = 36,
 
 				Click = _ => Turn(_currentPage + 2),
 			});
@@ -342,8 +342,8 @@ public class BookGump : Gump
 			Name = "close",
 			Style = "Client-Scroll-Frame-Close",
 
-			X = 1340, Y = 20,
-			Width = 48, Height = 48,
+			X = 670, Y = 10,
+			Width = 24, Height = 24,
 
 			Click = _ => _player.CloseGump(this),
 		});

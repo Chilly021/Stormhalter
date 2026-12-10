@@ -18,7 +18,7 @@ This guide shows how to write a book or a scroll, what you can put on its pages,
 | --- | --- | --- |
 | Class | `PublishedScroll` | `PublishedBook` |
 | Pages | One, as long as you need: the player scrolls down it | As many as you need, shown two at a time, side by side; arrows in the bottom corners turn the pages |
-| Text | Black on parchment, with the title across the top | Black on the open book, nearly twice a scroll's size |
+| Text | Black on parchment, with the title across the top | Black on the open book, the size of a scroll's |
 | Item | `Scroll` | `Book` |
 
 Most of the library is scrolls: short stories of about 100 words, with pictures between the paragraphs. Zod the Mighty's histories and the adventurers' accounts of bosses are books.
@@ -119,7 +119,7 @@ Set `Title`, `Author` and `ItemId` on every book. The server warns at startup ab
 | `TerrainPageElement(terrainId)` | Any other terrain, such as a tree, a wall or a fountain, 100×100. |
 | `ImagePageElement("path", width, height, centered)` | A picture from the game's interface, such as `UI/Textures/Books/Image-Round-Dragon`. Pass `null` for the width and height to use the picture's own size, and `true` to center it. No book uses this yet, so check it in the game. |
 
-Put pictures in a `CompositePageElement`, even a single one, as the library does: the row centers them and keeps them apart from the text. In a book, the pictures in a row are drawn at twice the sizes above, or smaller when the row would then be wider than the page: three terrain tiles share the page's width.
+Put pictures in a `CompositePageElement`, even a single one, as the library does: the row centers them and keeps them apart from the text. In a book, the pictures in a row are drawn at the sizes above, or smaller when the row would be wider than the page.
 
 `FloorPageElement` and `TerrainPageElement` draw the same way. Use the one that says what the tile is.
 
